@@ -1,44 +1,55 @@
+/*
+ * Classe para validação de título, gênero e duração
+ * Retorna as suas respectivas mensagens de erro
+*/
+
 package util;
 
 public class Validacoes {
     private Validacoes(){
 
     }
-    public static boolean nomeValido(String nome){
-        return !(nome == null || nome.trim().isEmpty() || nome.matches(".*\\d+.*") ); //verifica tudo que for digitado
+
+    //Validação do título
+    //Valido
+    public static boolean tituloValido(String titulo){
+        return !(titulo == null || titulo.trim().isEmpty() ); //verifica tudo que for digitado
     }
 
-    public static String mensagemErroNome(String nome){
-        if (nome == null || nome.trim().isEmpty()){
-            return "Erro: o nome não pode ser vazio";
-        } else if (nome.matches(".*\\d+.*")){
-            return "Erro: o nome não pode conter números";
+    //Erro
+    public static String mensagemErroTitulo(String titulo){
+        if (titulo == null || titulo.trim().isEmpty()){
+            return "Erro: o título não pode ser vazio";
         }
         return "";
     }
 
-    public static boolean idadeValida (int idade){
-        return idade >= 0 && idade <= 150;
+    //Validação do gênero
+    //Valido
+    public static boolean generoValido(String genero){
+        return !(genero == null || genero.trim().isEmpty() || genero.matches(".*\\d+.*") ); //verifica tudo que for digitado
     }
 
-    public static String mensagemErroIdade(int idade){
-        if(idade < 0){
-            return "Erro: a idade não pode ser negativa";
-        } else if (idade > 150){
-            return "Erro: idade inválida";
+    //Erro
+    public static String mensagemErroGenero(String genero){
+        if (genero == null || genero.trim().isEmpty()){
+            return "Erro: o gênero não pode ser vazio";
+        } else if (genero.matches(".*\\d+.*")){
+            return "Erro: o gênero não pode conter números";
         }
         return "";
     }
 
-    public static boolean alturaValida(double altura){
-        return altura >=0 && altura <3;
+    //Validação da duração (minutos)
+    //Valido
+    public static boolean duracaoValida (int duracao){
+        return duracao > 0;
     }
 
-    public static String mensagemErroAltura(double altura){
-        if(altura < 0){
-            return "Erro: a altura não pode ser negativa";
-        } else if (altura >= 3){
-            return "Erro: altura inválida";
+    //Erro
+    public static String mensagemErroDuracao(int duracao){
+        if(duracao <= 0){
+            return "Erro: a duração não pode ser negativa e nem nula";
         }
         return "";
     }
